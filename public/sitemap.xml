@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ganti https://DOMAIN-ANDA dengan domain resmi sekolah sebelum deploy. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://DOMAIN-ANDA/</loc></url>
+  <url><loc>https://DOMAIN-ANDA/tentang-kami</loc></url>
+  <url><loc>https://DOMAIN-ANDA/program</loc></url>
+  <url><loc>https://DOMAIN-ANDA/kegiatan</loc></url>
+  <url><loc>https://DOMAIN-ANDA/fasilitas</loc></url>
+  <url><loc>https://DOMAIN-ANDA/galeri</loc></url>
+  <url><loc>https://DOMAIN-ANDA/pendaftaran</loc></url>
+  <url><loc>https://DOMAIN-ANDA/faq</loc></url>
+  <url><loc>https://DOMAIN-ANDA/kontak</loc></url>
+</urlset>

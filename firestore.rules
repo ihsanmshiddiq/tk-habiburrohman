@@ -1,0 +1,97 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Admin = punya custom claim `admin: true`, ATAU punya dokumen di
+    // /admins/{uid} (ID dokumen = UID akun, dibuat manual di console).
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isPublished() {
+      return resource.data.status == 'published';
+    }
+
+    function publicContentRead() {
+      return isPublished() || isAdmin();
+    }
+
+    // Koleksi konten: publik hanya membaca dokumen berstatus published.
+    // Draft disimpan terpisah pada koleksi /drafts sehingga tidak pernah terbaca publik.
+    match /programs/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    match /activities/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    match /facilities/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    match /gallery/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    match /announcements/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    match /faqs/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    match /highlights/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    match /pages/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    match /admission/{docId} {
+      allow read: if publicContentRead();
+      allow write: if isAdmin();
+    }
+
+    // Pengaturan tampil publik agar header/footer dapat memuat identitas sekolah.
+    match /siteSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Daftar admin. Dokumen baru dibuat manual di Firebase Console
+    // (console memakai akses owner, jadi aturan ini tidak menghalangi admin pertama).
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if isAdmin();
+    }
+
+    // Metadata media hanya dibutuhkan dashboard admin.
+    match /media/{docId} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Draft hanya dapat diakses admin terotorisasi.
+    match /drafts/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

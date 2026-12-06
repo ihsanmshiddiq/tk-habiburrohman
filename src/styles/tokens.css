@@ -1,0 +1,56 @@
+:root {
+  /* Tipografi */
+  --font-heading: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Palet dari logo & PRD */
+  --green-950: #102c15;
+  --green-900: #1b4220;
+  --green-800: #215528;
+  --green-700: #27652c;
+  --green-600: #357b3b;
+  --green-500: #4b9151;
+  --green-200: #c9dec7;
+  --green-100: #e4efe2;
+  --green-50: #f1f7ef;
+
+  --pink-500: #efa0a7;
+  --pink-300: #f7c9cd;
+  --pink-100: #fceff0;
+
+  --gold-600: #c99a22;
+  --gold-500: #e5b83f;
+  --gold-300: #f1d78e;
+  --gold-100: #fcf4de;
+
+  --cream: #f8f5e9;
+  --cream-200: #f2eddb;
+  --cream-300: #e9e2cc;
+  --white: #ffffff;
+
+  --ink: #25352b;
+  --ink-soft: #45564a;
+  --muted: #68776c;
+  --line: #e6e0cd;
+
+  --danger: #b23b3b;
+  --danger-soft: #fbeeee;
+  --success: #2f7a35;
+  --success-soft: #edf6ec;
+
+  /* Radius & bayangan */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(37, 53, 43, 0.05), 0 2px 8px rgba(37, 53, 43, 0.04);
+  --shadow-md: 0 12px 32px -14px rgba(37, 53, 43, 0.2);
+  --shadow-lg: 0 32px 64px -32px rgba(27, 66, 32, 0.35);
+
+  /* Layout */
+  --container: 1160px;
+  --header-h: 76px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

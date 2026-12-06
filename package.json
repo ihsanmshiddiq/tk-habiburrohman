@@ -1,0 +1,24 @@
+{
+  "name": "tk-habiburrohman",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "set-admin": "node scripts/set-admin-claim.mjs",
+    "deploy": "vite build && npx firebase-tools deploy --only hosting",
+    "deploy:rules": "npx firebase-tools deploy --only firestore:rules"
+  },
+  "dependencies": {
+    "firebase": "^12.3.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "firebase-admin": "^13.0.2",
+    "vite": "^6.0.7"
+  }
+}

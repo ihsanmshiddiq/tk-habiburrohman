@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Dashboard admin tidak boleh diindeks
+Disallow: /admin
+Disallow: /admin/
