@@ -1,9 +1,9 @@
 <script setup>
-import { computed, onMounted, watchEffect } from 'vue'
+import { computed } from 'vue'
 import SiteHeader from '@/components/public/SiteHeader.vue'
 import SiteFooter from '@/components/public/SiteFooter.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
-import { useSiteSettings, loadSiteSettings } from '@/composables/useSiteSettings'
+import { useSiteSettings } from '@/composables/useSiteSettings'
 import { isFirebaseConfigured } from '@/firebase'
 import { whatsappLink } from '@/utils/format'
 
@@ -15,21 +15,6 @@ const whatsappUrl = computed(() =>
     "Assalamu'alaikum, saya ingin bertanya tentang TK Habiburrohman.",
   ),
 )
-
-watchEffect(() => {
-  const favicon = settings.value.faviconUrl || '/logo-tk-habiburrohman.png'
-  let link = document.head.querySelector('link[rel="icon"]')
-  if (!link) {
-    link = document.createElement('link')
-    link.rel = 'icon'
-    document.head.appendChild(link)
-  }
-  link.href = favicon
-})
-
-onMounted(() => {
-  loadSiteSettings()
-})
 </script>
 
 <template>
