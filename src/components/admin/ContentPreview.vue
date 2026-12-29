@@ -70,6 +70,7 @@ const isEmpty = computed(() => {
       <template v-else-if="type === 'admission'">
         <p class="preview__eyebrow">Pendaftaran</p>
         <h1 class="preview__title">{{ title }}</h1>
+        <SmartImage v-if="data.bannerUrl" :src="data.bannerUrl" ratio="1 / 1" />
         <div class="preview__prose">
           <p v-for="(paragraph, index) in paragraphsList" :key="index">{{ paragraph }}</p>
         </div>

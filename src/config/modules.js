@@ -185,6 +185,14 @@ export const singletonModules = {
     fields: [
       { key: 'title', label: 'Judul halaman', type: 'text', required: true, placeholder: 'Pendaftaran' },
       { key: 'intro', label: 'Pengantar', type: 'textarea', rows: 4, required: true },
+      {
+        key: 'bannerUrl',
+        label: 'Banner pendaftaran',
+        type: 'image',
+        folder: 'admission',
+        help: 'Tampil di bagian atas halaman Pendaftaran.',
+      },
+      { key: 'bannerAlt', label: 'Alt text banner', type: 'text', help: 'Deskripsi singkat banner untuk aksesibilitas.' },
       { key: 'requirements', label: 'Persyaratan', type: 'lines', help: 'Satu poin per baris.' },
       { key: 'schedule', label: 'Jadwal', type: 'lines', help: 'Satu poin per baris.' },
       { key: 'fees', label: 'Biaya', type: 'lines', help: 'Tulis setelah biaya resmi dikonfirmasi sekolah.' },

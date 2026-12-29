@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import AppButton from '@/components/common/AppButton.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
+import SmartImage from '@/components/common/SmartImage.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
 import PageHero from '@/components/public/PageHero.vue'
@@ -23,6 +24,20 @@ const requirements = computed(() => splitLines(admission.value?.requirements || 
 const schedule = computed(() => splitLines(admission.value?.schedule || ''))
 const fees = computed(() => splitLines(admission.value?.fees || ''))
 const steps = computed(() => splitLines(admission.value?.steps || ''))
+const hasDetails = computed(
+  () =>
+    introParagraphs.value.length > 0 ||
+    requirements.value.length > 0 ||
+    schedule.value.length > 0 ||
+    fees.value.length > 0 ||
+    steps.value.length > 0 ||
+    Boolean(admission.value?.note),
+)
+const heroDescription = computed(() =>
+  admission.value?.bannerUrl || hasDetails.value
+    ? `Informasi pendaftaran siswa baru ${settings.value.schoolName}.`
+    : 'Informasi resmi pendaftaran siswa baru akan tampil di sini setelah dikonfirmasi dan diterbitkan oleh sekolah.',
+)
 const waUrl = computed(() =>
   whatsappLink(settings.value.whatsapp, "Assalamu'alaikum, saya ingin bertanya tentang pendaftaran."),
 )
@@ -61,7 +76,7 @@ onMounted(async () => {
     <PageHero
       eyebrow="Pendaftaran"
       title="Informasi pendaftaran"
-      description="Informasi resmi pendaftaran siswa baru akan tampil di sini setelah dikonfirmasi dan diterbitkan oleh sekolah."
+      :description="heroDescription"
     >
       <AppButton v-if="waUrl" :href="waUrl" external>
         <AppIcon name="whatsapp" :size="18" />
@@ -79,10 +94,20 @@ onMounted(async () => {
         @retry="loadAdmission"
       />
 
-      <template v-else-if="admission">
-        <div class="admission-layout">
+      <template v-else>
+        <figure v-if="admission?.bannerUrl" class="admission-banner">
+          <SmartImage
+            :src="admission.bannerUrl"
+            :alt="admission.bannerAlt || 'Banner pendaftaran siswa baru'"
+            ratio="1 / 1"
+            rounded="var(--radius-lg)"
+            eager
+          />
+        </figure>
+
+        <div v-if="admission && hasDetails" class="admission-layout">
           <article class="admission-main">
-            <section class="admission-block">
+            <section v-if="introParagraphs.length" class="admission-block">
               <p class="eyebrow">Pengantar</p>
               <h2>{{ admission.title || 'Pendaftaran siswa baru' }}</h2>
               <p v-for="(paragraph, index) in introParagraphs" :key="index" class="admission-text">
@@ -163,13 +188,13 @@ onMounted(async () => {
             </div>
           </aside>
         </div>
-      </template>
 
-      <ContentPlaceholder
-        v-else
-        title="Informasi pendaftaran belum diterbitkan"
-        description="Admin sekolah perlu mengisi persyaratan, jadwal, alur, dan biaya (jika sudah dikonfirmasi) pada dashboard sebelum halaman ini tampil."
-      />
+        <ContentPlaceholder
+          v-else-if="!admission"
+          title="Informasi pendaftaran belum diterbitkan"
+          description="Admin sekolah perlu mengisi persyaratan, jadwal, alur, dan biaya (jika sudah dikonfirmasi) pada dashboard sebelum halaman ini tampil."
+        />
+      </template>
     </div>
   </div>
 </template>
@@ -177,6 +202,20 @@ onMounted(async () => {
 <style scoped>
 .page-content {
   padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.admission-banner {
+  max-width: 620px;
+  margin: 0 auto 2.5rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.admission-banner :deep(.smart-image) {
+  display: block;
 }
 
 .admission-layout {
