@@ -21,6 +21,7 @@ const paragraphsList = computed(() => paragraphs(description.value))
 const mission = computed(() => splitLines(props.data.mission || ''))
 const values = computed(() => splitLines(props.data.values || ''))
 const requirements = computed(() => splitLines(props.data.requirements || ''))
+const learning = computed(() => splitLines(props.data.learning || ''))
 const steps = computed(() => splitLines(props.data.steps || ''))
 
 const isEmpty = computed(() => {
@@ -62,6 +63,12 @@ const isEmpty = computed(() => {
             </ul>
           </div>
         </div>
+        <div v-if="learning.length" class="preview__mini-card">
+          <h3>Materi pembelajaran</h3>
+          <ul>
+            <li v-for="item in learning" :key="item">{{ item }}</li>
+          </ul>
+        </div>
         <ul v-if="values.length" class="preview__chips">
           <li v-for="value in values" :key="value">{{ value }}</li>
         </ul>
@@ -73,6 +80,12 @@ const isEmpty = computed(() => {
         <SmartImage v-if="data.bannerUrl" :src="data.bannerUrl" ratio="1 / 1" />
         <div class="preview__prose">
           <p v-for="(paragraph, index) in paragraphsList" :key="index">{{ paragraph }}</p>
+        </div>
+        <div v-if="learning.length" class="preview__mini-card">
+          <h3>Materi pembelajaran</h3>
+          <ul>
+            <li v-for="item in learning" :key="item">{{ item }}</li>
+          </ul>
         </div>
         <div v-if="requirements.length" class="preview__mini-card">
           <h3>Persyaratan</h3>

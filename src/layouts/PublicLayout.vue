@@ -12,7 +12,7 @@ const { settings } = useSiteSettings()
 const whatsappUrl = computed(() =>
   whatsappLink(
     settings.value.whatsapp,
-    "Assalamu'alaikum, saya ingin bertanya tentang TK Habiburrohman.",
+    "Assalamu'alaikum, saya ingin bertanya tentang TK TPA Habiburrohman.",
   ),
 )
 </script>

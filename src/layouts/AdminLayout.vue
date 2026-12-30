@@ -60,9 +60,9 @@ watch(isAdmin, (value) => {
   <div class="admin">
     <aside class="sidebar" :class="{ 'is-open': sidebarOpen }">
       <div class="sidebar__brand">
-        <img src="/logo-tk-habiburrohman.png" alt="Logo TK Habiburrohman" width="40" height="40" />
+        <img src="/logo-tk-habiburrohman.png" alt="Logo TK TPA Habiburrohman" width="40" height="40" />
         <div>
-          <p class="sidebar__name">TK Habiburrohman</p>
+          <p class="sidebar__name">TK TPA Habiburrohman</p>
           <p class="sidebar__label">Admin CMS</p>
         </div>
       </div>

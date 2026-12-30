@@ -5,7 +5,7 @@ import AppIcon from '@/components/common/AppIcon.vue'
 import PageHero from '@/components/public/PageHero.vue'
 import ContentPlaceholder from '@/components/public/ContentPlaceholder.vue'
 import { loadSiteSettings, useSiteSettings } from '@/composables/useSiteSettings'
-import { whatsappLink } from '@/utils/format'
+import { contactNumbers, whatsappLink } from '@/utils/format'
 import { setSeo } from '@/utils/seo'
 
 const { settings } = useSiteSettings()
@@ -24,14 +24,14 @@ const contactItems = computed(() =>
       link: '',
       multiline: true,
     },
-    {
-      key: 'whatsapp',
+    ...contactNumbers(settings.value).map((contact) => ({
+      key: contact.key,
       icon: 'whatsapp',
-      label: 'WhatsApp',
-      value: settings.value.whatsapp,
-      link: waUrl.value,
+      label: contact.label,
+      value: contact.number,
+      link: contact.url,
       external: true,
-    },
+    })),
     {
       key: 'email',
       icon: 'mail',
@@ -52,6 +52,7 @@ const contactItems = computed(() =>
 const socials = computed(() =>
   [
     { label: 'Instagram', url: settings.value.instagram, icon: 'instagram' },
+    { label: 'TikTok', url: settings.value.tiktok, icon: 'tiktok' },
     { label: 'Facebook', url: settings.value.facebook, icon: 'facebook' },
     { label: 'YouTube', url: settings.value.youtube, icon: 'youtube' },
   ].filter((item) => item.url),

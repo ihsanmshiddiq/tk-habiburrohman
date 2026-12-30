@@ -47,10 +47,10 @@ onMounted(() => {
     <div class="login__panel">
       <div class="login__glow" aria-hidden="true"></div>
       <RouterLink to="/" class="login__brand">
-        <img src="/logo-tk-habiburrohman.png" alt="Logo TK Habiburrohman" width="52" height="52" />
+        <img src="/logo-tk-habiburrohman.png" alt="Logo TK TPA Habiburrohman" width="52" height="52" />
         <span>
-          <strong>TK Habiburrohman</strong>
-          <small>Islamic School Kindergarten</small>
+          <strong>TK TPA Habiburrohman</strong>
+          <small>Islamic School</small>
         </span>
       </RouterLink>
 

@@ -64,11 +64,11 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header" :class="{ 'is-scrolled': scrolled || menuOpen }">
     <div class="container site-header__inner">
-      <RouterLink to="/" class="brand" aria-label="TK Habiburrohman — beranda">
-        <img class="brand__logo" :src="logoUrl" alt="Logo TK Habiburrohman" width="48" height="48" />
+      <RouterLink to="/" class="brand" aria-label="TK TPA Habiburrohman — beranda">
+        <img class="brand__logo" :src="logoUrl" alt="Logo TK TPA Habiburrohman" width="48" height="48" />
         <span class="brand__text">
-          <span class="brand__name">{{ settings.schoolName || 'TK Habiburrohman' }}</span>
-          <span class="brand__tagline">{{ settings.tagline || 'Islamic School Kindergarten' }}</span>
+          <span class="brand__name">{{ settings.schoolName || 'TK TPA Habiburrohman' }}</span>
+          <span class="brand__tagline">{{ settings.tagline || 'Islamic School' }}</span>
         </span>
       </RouterLink>
 

@@ -84,7 +84,7 @@ onMounted(async () => {
     description:
       settings.value.seoDescription ||
       settings.value.description ||
-      'Website resmi TK Habiburrohman — Islamic School Kindergarten.',
+      'Website resmi TK TPA Habiburrohman — Islamic School.',
     image: settings.value.logoUrl,
   })
   loadContent()
@@ -115,14 +115,14 @@ onMounted(async () => {
             <span class="hero__eyebrow-star" aria-hidden="true">
               <AppIcon name="star" :size="12" />
             </span>
-            Islamic School Kindergarten
+            Islamic School
           </p>
-          <h1 class="hero__title">{{ settings.schoolName || 'TK Habiburrohman' }}</h1>
-          <p class="hero__tagline">{{ settings.tagline || 'Islamic School Kindergarten' }}</p>
+          <h1 class="hero__title">{{ settings.schoolName || 'TK TPA Habiburrohman' }}</h1>
+          <p class="hero__tagline">{{ settings.tagline || 'Islamic School' }}</p>
           <p class="hero__description">
             {{
               settings.description ||
-              'Website resmi TK Habiburrohman. Profil sekolah, program, kegiatan, fasilitas, galeri, dan informasi pendaftaran tersedia di sini.'
+              'Website resmi TK TPA Habiburrohman. Profil sekolah, program, kegiatan, fasilitas, galeri, dan informasi pendaftaran tersedia di sini.'
             }}
           </p>
 
@@ -160,7 +160,7 @@ onMounted(async () => {
             <div class="hero__logo-wrap">
               <img
                 :src="settings.logoUrl || '/logo-tk-habiburrohman.png'"
-                alt="Logo TK Habiburrohman"
+                alt="Logo TK TPA Habiburrohman"
                 class="hero__logo"
                 width="260"
                 height="260"
@@ -168,7 +168,7 @@ onMounted(async () => {
             </div>
             <div class="hero__frame-caption">
               <span class="hero__frame-line" aria-hidden="true"></span>
-              <span>Islamic School Kindergarten</span>
+              <span>Islamic School</span>
               <span class="hero__frame-line" aria-hidden="true"></span>
             </div>
             <div class="hero__leaf hero__leaf--left" aria-hidden="true">
@@ -228,7 +228,7 @@ onMounted(async () => {
           </div>
           <div class="about__copy">
             <p class="eyebrow">Tentang Kami</p>
-            <h2 class="about__title">{{ about?.title || 'Mengenal TK Habiburrohman' }}</h2>
+            <h2 class="about__title">{{ about?.title || 'Mengenal TK TPA Habiburrohman' }}</h2>
             <template v-if="introParagraphs.length">
               <p v-for="(paragraph, index) in introParagraphs.slice(0, 2)" :key="index" class="about__text">
                 {{ paragraph }}

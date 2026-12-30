@@ -10,7 +10,7 @@ import ContentPlaceholder from '@/components/public/ContentPlaceholder.vue'
 import { isFirebaseConfigured } from '@/firebase'
 import { getPublishedDoc } from '@/services/content'
 import { loadSiteSettings, useSiteSettings } from '@/composables/useSiteSettings'
-import { paragraphs, splitLines, truncate, whatsappLink } from '@/utils/format'
+import { contactNumbers, paragraphs, splitLines, truncate, whatsappLink } from '@/utils/format'
 import { setSeo } from '@/utils/seo'
 
 const { settings } = useSiteSettings()
@@ -22,14 +22,14 @@ const error = ref('')
 const introParagraphs = computed(() => paragraphs(admission.value?.intro || ''))
 const requirements = computed(() => splitLines(admission.value?.requirements || ''))
 const schedule = computed(() => splitLines(admission.value?.schedule || ''))
-const fees = computed(() => splitLines(admission.value?.fees || ''))
+const learning = computed(() => splitLines(admission.value?.learning || ''))
 const steps = computed(() => splitLines(admission.value?.steps || ''))
 const hasDetails = computed(
   () =>
     introParagraphs.value.length > 0 ||
     requirements.value.length > 0 ||
     schedule.value.length > 0 ||
-    fees.value.length > 0 ||
+    learning.value.length > 0 ||
     steps.value.length > 0 ||
     Boolean(admission.value?.note),
 )
@@ -40,6 +40,9 @@ const heroDescription = computed(() =>
 )
 const waUrl = computed(() =>
   whatsappLink(settings.value.whatsapp, "Assalamu'alaikum, saya ingin bertanya tentang pendaftaran."),
+)
+const contacts = computed(() =>
+  contactNumbers(settings.value, "Assalamu'alaikum, saya ingin bertanya tentang pendaftaran."),
 )
 
 async function loadAdmission() {
@@ -140,13 +143,14 @@ onMounted(async () => {
               </section>
             </div>
 
-            <section v-if="fees.length" class="admission-block admission-block--fees">
-              <span class="admission-card__icon" aria-hidden="true">
-                <AppIcon name="info" :size="19" />
-              </span>
-              <h2>Biaya</h2>
-              <ul>
-                <li v-for="item in fees" :key="item">{{ item }}</li>
+            <section v-if="learning.length" class="admission-block">
+              <p class="eyebrow">Pembelajaran</p>
+              <h2>Materi pembelajaran</h2>
+              <ul class="learning-list">
+                <li v-for="item in learning" :key="item">
+                  <AppIcon name="check" :size="15" />
+                  <span>{{ item }}</span>
+                </li>
               </ul>
             </section>
 
@@ -176,13 +180,19 @@ onMounted(async () => {
                 atau halaman kontak.
               </p>
               <div class="aside-card__actions">
-                <AppButton v-if="waUrl" :href="waUrl" external block>
+                <AppButton
+                  v-for="contact in contacts"
+                  :key="contact.key"
+                  :href="contact.url"
+                  external
+                  block
+                >
                   <AppIcon name="whatsapp" :size="17" />
-                  WhatsApp
+                  {{ contact.label }} · {{ contact.number }}
                 </AppButton>
                 <AppButton to="/kontak" variant="secondary" block>Halaman Kontak</AppButton>
               </div>
-              <p v-if="!waUrl" class="aside-card__hint">
+              <p v-if="!contacts.length" class="aside-card__hint">
                 Nomor WhatsApp resmi belum diatur pada pengaturan website.
               </p>
             </div>
@@ -307,6 +317,29 @@ onMounted(async () => {
   background: var(--white);
 }
 
+.learning-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.925rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.learning-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.learning-list :deep(.app-icon) {
+  margin-top: 0.2rem;
+  color: var(--green-700);
+}
+
 .steps {
   display: flex;
   flex-direction: column;
@@ -413,7 +446,8 @@ onMounted(async () => {
 }
 
 @media (max-width: 600px) {
-  .admission-grid {
+  .admission-grid,
+  .learning-list {
     grid-template-columns: 1fr;
   }
 }

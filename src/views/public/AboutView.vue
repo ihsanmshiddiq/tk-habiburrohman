@@ -19,6 +19,7 @@ const error = ref('')
 const introParagraphs = computed(() => paragraphs(about.value?.intro || ''))
 const historyParagraphs = computed(() => paragraphs(about.value?.history || ''))
 const missionList = computed(() => splitLines(about.value?.mission || ''))
+const learningList = computed(() => splitLines(about.value?.learning || ''))
 const valuesList = computed(() => splitLines(about.value?.values || ''))
 
 async function loadPage() {
@@ -55,7 +56,7 @@ onMounted(() => {
     <PageHero
       eyebrow="Profil Sekolah"
       :title="about?.title || 'Tentang Kami'"
-      description="Mengenal lebih dekat TK Habiburrohman — Islamic School Kindergarten."
+      description="Mengenal lebih dekat TK TPA Habiburrohman — Islamic School."
     />
 
     <div class="container about-page">
@@ -102,10 +103,10 @@ onMounted(() => {
         </section>
 
         <section v-if="about.vision || missionList.length" class="block">
-          <div class="vision-grid">
+          <div class="vision-grid" :class="{ 'vision-grid--single': !missionList.length }">
             <article v-if="about.vision" class="vision-card">
               <span class="vision-card__icon" aria-hidden="true"><AppIcon name="star" :size="20" /></span>
-              <h2>Visi</h2>
+              <h2>{{ missionList.length ? 'Visi' : 'Visi & Misi' }}</h2>
               <p>{{ about.vision }}</p>
             </article>
             <article v-if="missionList.length" class="vision-card vision-card--pink">
@@ -116,6 +117,19 @@ onMounted(() => {
               </ul>
             </article>
           </div>
+        </section>
+
+        <section v-if="learningList.length" class="block">
+          <div class="block__header">
+            <p class="eyebrow">Pembelajaran</p>
+            <h2>Materi pembelajaran</h2>
+          </div>
+          <ul class="values">
+            <li v-for="(item, index) in learningList" :key="item" class="value">
+              <span class="value__index">{{ String(index + 1).padStart(2, '0') }}</span>
+              {{ item }}
+            </li>
+          </ul>
         </section>
 
         <section v-if="valuesList.length" class="block">
@@ -194,6 +208,10 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
+}
+
+.vision-grid--single {
+  grid-template-columns: 1fr;
 }
 
 .vision-card {

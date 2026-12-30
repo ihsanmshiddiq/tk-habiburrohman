@@ -1,4 +1,4 @@
-const SITE_NAME = 'TK Habiburrohman'
+const SITE_NAME = 'TK TPA Habiburrohman'
 
 function upsertMeta(selector, attributes) {
   let element = document.head.querySelector(selector)
@@ -23,7 +23,7 @@ function upsertLink(rel, href) {
 }
 
 export function setSeo({ title, description, image, noindex = false } = {}) {
-  const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Islamic School Kindergarten`
+  const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Islamic School`
   document.title = fullTitle
 
   if (description) {

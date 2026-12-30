@@ -86,6 +86,16 @@ export function whatsappLink(number, message = '') {
   return `https://wa.me/${normalized}${text}`
 }
 
+export function contactNumbers(settings = {}, message = "Assalamu'alaikum, saya ingin bertanya.") {
+  return [
+    { key: 'whatsapp', label: settings.whatsappLabel || 'WhatsApp', number: settings.whatsapp },
+    { key: 'whatsapp2', label: settings.whatsapp2Label || 'WhatsApp', number: settings.whatsapp2 },
+    { key: 'phone', label: 'Nomor sekolah', number: settings.phone },
+  ]
+    .filter((contact) => contact.number)
+    .map((contact) => ({ ...contact, url: whatsappLink(contact.number, message) }))
+}
+
 export function truncate(text = '', max = 160) {
   const clean = String(text).replace(/\s+/g, ' ').trim()
   return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean

@@ -2,12 +2,12 @@
 import { computed } from 'vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { useSiteSettings } from '@/composables/useSiteSettings'
-import { whatsappLink } from '@/utils/format'
+import { contactNumbers } from '@/utils/format'
 
 const { settings } = useSiteSettings()
 
 const logoUrl = computed(() => settings.value.logoUrl || '/logo-tk-habiburrohman.png')
-const waUrl = computed(() => whatsappLink(settings.value.whatsapp))
+const contacts = computed(() => contactNumbers(settings.value))
 const year = new Date().getFullYear()
 
 const navigation = [
@@ -27,6 +27,7 @@ const information = [
 const socials = computed(() =>
   [
     { label: 'Instagram', url: settings.value.instagram, icon: 'instagram' },
+    { label: 'TikTok', url: settings.value.tiktok, icon: 'tiktok' },
     { label: 'Facebook', url: settings.value.facebook, icon: 'facebook' },
     { label: 'YouTube', url: settings.value.youtube, icon: 'youtube' },
   ].filter((item) => item.url),
@@ -39,15 +40,15 @@ const socials = computed(() =>
     <div class="container footer__grid">
       <div class="footer__brand">
         <div class="footer__logo-row">
-          <img :src="logoUrl" alt="Logo TK Habiburrohman" class="footer__logo" width="56" height="56" />
+          <img :src="logoUrl" alt="Logo TK TPA Habiburrohman" class="footer__logo" width="56" height="56" />
           <div>
-            <p class="footer__name">{{ settings.schoolName || 'TK Habiburrohman' }}</p>
-            <p class="footer__tagline">{{ settings.tagline || 'Islamic School Kindergarten' }}</p>
+            <p class="footer__name">{{ settings.schoolName || 'TK TPA Habiburrohman' }}</p>
+            <p class="footer__tagline">{{ settings.tagline || 'Islamic School' }}</p>
           </div>
         </div>
         <p v-if="settings.description" class="footer__description">{{ settings.description }}</p>
         <p v-else class="footer__description footer__description--muted">
-          Website resmi {{ settings.schoolName || 'TK Habiburrohman' }}.
+          Website resmi {{ settings.schoolName || 'TK TPA Habiburrohman' }}.
         </p>
 
         <div v-if="socials.length" class="footer__socials">
@@ -81,9 +82,16 @@ const socials = computed(() =>
 
       <div class="footer__column footer__column--contact">
         <h2 class="footer__heading">Kontak</h2>
-        <a v-if="waUrl" :href="waUrl" class="footer__contact" target="_blank" rel="noopener noreferrer">
+        <a
+          v-for="contact in contacts"
+          :key="contact.key"
+          :href="contact.url"
+          class="footer__contact"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <AppIcon name="whatsapp" :size="17" />
-          <span>{{ settings.whatsapp }}</span>
+          <span>{{ contact.label }}: {{ contact.number }}</span>
         </a>
         <a v-if="settings.email" :href="`mailto:${settings.email}`" class="footer__contact">
           <AppIcon name="mail" :size="17" />
@@ -97,14 +105,14 @@ const socials = computed(() =>
           <AppIcon name="clock" :size="17" />
           <span class="text-block">{{ settings.hours }}</span>
         </p>
-        <p v-if="!waUrl && !settings.email && !settings.address && !settings.hours" class="footer__empty">
+        <p v-if="!contacts.length && !settings.email && !settings.address && !settings.hours" class="footer__empty">
           Informasi kontak belum ditambahkan.
         </p>
       </div>
     </div>
 
     <div class="container footer__bottom">
-      <p>© {{ year }} {{ settings.schoolName || 'TK Habiburrohman' }}. Hak cipta dilindungi.</p>
+      <p>© {{ year }} {{ settings.schoolName || 'TK TPA Habiburrohman' }}. Hak cipta dilindungi.</p>
       <p v-if="settings.footerText" class="footer__footer-text">{{ settings.footerText }}</p>
     </div>
   </footer>
