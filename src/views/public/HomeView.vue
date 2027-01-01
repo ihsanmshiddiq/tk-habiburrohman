@@ -37,7 +37,7 @@ const waUrl = computed(() =>
   whatsappLink(settings.value.whatsapp, "Assalamu'alaikum, saya ingin bertanya tentang pendaftaran."),
 )
 const totalContent = computed(
-  () => programs.value.length + activities.value.length + facilities.value.length + gallery.value.length,
+  () => programs.value.length + activities.value.length + facilities.value.length,
 )
 
 async function loadContent() {
@@ -146,10 +146,6 @@ onMounted(async () => {
             <div v-if="facilities.length" class="hero__stat">
               <dt>{{ facilities.length }}</dt>
               <dd>Fasilitas</dd>
-            </div>
-            <div v-if="gallery.length" class="hero__stat">
-              <dt>{{ gallery.length }}</dt>
-              <dd>Foto</dd>
             </div>
           </dl>
         </div>
